@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📜 2026 传家耕读录 · 年度大赏</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+        :root {
+            --bg-dark: #12181b;
+            --bg-card: rgba(255, 250, 240, 0.06);
+            --gold: #e6b85c;
+            --vermilion: #d94e34;
+            --paper: #f7f3e8;
+            --ink: #2c241b;
+            /* 最大兼容性楷体字体栈（涵盖 Windows / macOS / 移动端 / Linux） */
+            --font-kaiti: 'KaiTi', 'STKaiti', 'Kaiti SC', 'BiauKai', 'AR PL UKai CN', 'LXGW WenKai', 'DFKai-SB', 'FangSong', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background: radial-gradient(circle at top, #1f2b30 0%, #0d1214 100%);
+            color: var(--paper);
+            font-family: var(--font-kaiti);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        #gold-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-bar {
+            position: fixed;
+            top: 20px; right: 20px;
+            z-index: 999;
+            display: flex; gap: 10px;
+        }
+        .btn-action {
+            background: rgba(217, 78, 52, 0.9);
+            color: #fff;
+            border: 1px solid var(--gold);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: var(--font-kaiti);
+            font-size: 16px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(230, 184, 92, 0.4);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        section {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 80px;
+            padding: 40px 25px;
+            border-radius: 24px;
+            background: var(--bg-card);
+            border: 1px solid rgba(230, 184, 92, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-seal {
+            border: 2px solid var(--vermilion);
+            color: var(--vermilion);
+            font-family: var(--font-kaiti);
+            font-weight: bold;
+            padding: 6px 14px;
+            font-size: 20px;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            background: rgba(217, 78, 52, 0.1);
+        }
+        .hero-title {
+            font-family: var(--font-kaiti);
+            font-weight: bold;
+            font-size: clamp(38px, 6vw, 68px);
+            color: var(--gold);
+            letter-spacing: 8px;
+            text-align: center;
+            text-shadow: 0 4px 20px rgba(230, 184, 92, 0.35);
+            margin-bottom: 16px;
+        }
+        .hero-desc {
+            font-size: 22px;
+            color: #cfc6b4;
+            text-align: center;
+            max-width: 600px;
+        }
+        .scroll-hint {
+            margin-top: 50px;
+            font-size: 16px;
+            color: var(--gold);
+            animation: floatDown 2s infinite ease-in-out;
+        }
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(10px); opacity: 1; }
+        }
+
+        .sec-heading {
+            font-family: var(--font-kaiti);
+            font-weight: bold;
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 35px;
+            letter-spacing: 4px;
+            border-bottom: 1px solid rgba(230, 184, 92, 0.3);
+            padding-bottom: 10px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            width: 100%;
+        }
+        .stat-box {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(230, 184, 92, 0.25);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-box:hover { transform: translateY(-6px); border-color: var(--gold); }
+        .stat-num {
+            font-size: 46px;
+            font-weight: bold;
+            color: var(--gold);
+            font-family: var(--font-kaiti);
+        }
+        .stat-label { font-size: 18px; color: #bbb2a1; margin-top: 6px; }
+        .peak-banner {
+            margin-top: 30px;
+            padding: 14px 28px;
+            background: rgba(217, 78, 52, 0.15);
+            border-left: 4px solid var(--vermilion);
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+        .award-card {
+            background: linear-gradient(145deg, rgba(230,184,92,0.12), rgba(0,0,0,0.3));
+            border: 1px solid rgba(230, 184, 92, 0.4);
+            border-radius: 18px;
+            padding: 25px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .award-badge {
+            display: inline-block;
+            background: var(--vermilion);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+        .award-winner {
+            font-size: 34px;
+            font-weight: bold;
+            color: var(--gold);
+            margin: 8px 0;
+        }
+        .award-metric {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .award-sub {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .pop-books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            width: 100%;
+        }
+        .pop-book-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(230, 184, 92, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .pop-book-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(230, 184, 92, 0.2);
+            border-color: var(--gold);
+        }
+        .rank-ribbon {
+            position: absolute;
+            top: 10px; right: 12px;
+            font-size: 13px;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 1px 7px;
+            border-radius: 4px;
+        }
+        .cover-box img {
+            width: 78px;
+            height: 104px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .book-title { font-size: 20px; color: var(--gold); font-weight: bold; margin-bottom: 4px; padding-right: 45px; }
+        .book-author { font-size: 14px; color: #aaa; margin-bottom: 8px; }
+        .book-readers { font-size: 14px; color: #ddd; line-height: 1.4; }
+        .book-readers span { color: var(--gold); }
+
+        .author-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 30px;
+        }
+        .author-pill {
+            background: rgba(230, 184, 92, 0.12);
+            border: 1px solid rgba(230, 184, 92, 0.35);
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: var(--paper);
+        }
+
+        .member-row {
+            width: 100%;
+            background: rgba(0,0,0,0.22);
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .member-profile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed rgba(230,184,92,0.25);
+            padding-bottom: 8px;
+        }
+        .m-name { font-size: 26px; font-weight: bold; color: var(--gold); }
+        .m-stats { font-size: 16px; color: #ccc; }
+        .m-stats b { color: var(--vermilion); font-size: 20px; }
+        .member-shelf {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .mini-cover {
+            width: 54px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1.5px solid rgba(230, 184, 92, 0.6);
+            transition: transform 0.25s;
+        }
+        .mini-cover:hover {
+            transform: translateY(-6px) scale(1.15);
+            z-index: 10;
+            border-color: #fff;
+        }
+        /* 新增：超出18本时的省略号书签样式 */
+        .more-ellipsis {
+            width: 54px;
+            height: 72px;
+            border-radius: 6px;
+            border: 1.5px dashed rgba(230, 184, 92, 0.6);
+            background: rgba(230, 184, 92, 0.08);
+            color: var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.1;
+            user-select: none;
+        }
+        .more-ellipsis small {
+            font-size: 11px;
+            color: #cfc6b4;
+            margin-top: 2px;
+        }
+        .empty-note { font-size: 15px; color: #888; font-style: italic; }
+
+
+    /* --- 移动端专属精细优化 --- */
+        @media (max-width: 600px) {
+            .container {
+                padding: 65px 12px 60px; /* 顶部留出悬浮按钮空间，左右收窄边距 */
+            }
+
+            /* 悬浮按钮改为顶部居中精简条，不遮挡内容 */
+            .floating-bar {
+                top: 10px;
+                right: 50%;
+                transform: translateX(50%);
+                width: max-content;
+            }
+            .btn-action {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            section {
+                min-height: auto; /* 手机端取消强制 75vh 留白，滑动更紧凑 */
+                margin-bottom: 32px;
+                padding: 26px 16px;
+                border-radius: 18px;
+            }
+
+            .hero-title {
+                font-size: 34px;
+                letter-spacing: 4px;
+            }
+            .hero-desc {
+                font-size: 17px;
+            }
+            .sec-heading {
+                font-size: 24px;
+                letter-spacing: 2px;
+                margin-bottom: 20px;
+            }
+
+            /* 阖府总览 & 年度读书王：强制 2x2 田字格排列，告别长单列 */
+            .stats-grid, .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .stat-box, .award-card {
+                padding: 16px 10px;
+            }
+            .stat-num { font-size: 30px; }
+            .stat-label { font-size: 14px; }
+            .award-winner { font-size: 24px; }
+            .award-metric { font-size: 18px; }
+            .award-badge { font-size: 12px; padding: 3px 8px; }
+
+            .peak-banner {
+                font-size: 15px;
+                padding: 10px 14px;
+                margin-top: 18px;
+            }
+
+            /* 最受欢迎的书：单列卡片紧凑排布 */
+            .pop-books-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .cover-box img {
+                width: 64px;
+                height: 85px;
+            }
+            .book-title { font-size: 17px; }
+
+            /* 个人书墙：每行稳定展示 5 本封面，大小适中 */
+            .member-row {
+                padding: 14px 12px;
+            }
+            .m-name { font-size: 21px; }
+            .m-stats { font-size: 13px; }
+            .member-shelf {
+                gap: 6px;
+            }
+            .mini-cover, .more-ellipsis {
+                width: calc((100% - 24px) / 5); /* 精确 5 列等分 */
+                height: auto;
+                aspect-ratio: 3 / 4;
+            }
+        }    
+    </style>
+</head>
+<body>
+
+<canvas id="gold-canvas"></canvas>
+
+<div class="floating-bar">
+    <button class="btn-action" onclick="window.location.href='reading_board.html'">📜 返回旬录</button>
+    <button class="btn-action" onclick="exportReport()">📸 生成年度长图</button>
+</div>
+
+<div class="container" id="report-capture">
+    <!-- 第一幕：卷首 -->
+    <section class="reveal active">
+        <div class="hero-seal">耕讀傳家 · 歲末大典</div>
+        <h1 class="hero-title">2026 傳家耕讀錄</h1>
+        <p class="hero-desc">寒暑更迭，七十二候流轉。<br>這一載，闔府燈火可親，書卷留香。</p>
+        <div class="scroll-hint">↓ 向下展卷，閱覽年度華章 ↓</div>
+    </section>
+
+    <!-- 第二幕：阖府总览 -->
+    <section class="reveal">
+        <h2 class="sec-heading">一 · 闔府積誦總覽</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-num count-up" data-target="396">0</div>
+                <div class="stat-label">全年共讀完（卷）</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num count-up" data-target="347">0</div>
+                <div class="stat-label">涉獵典籍（種）</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num count-up" data-target="73782">0</div>
+                <div class="stat-label">累計披閱（頁）</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num count-up" data-target="8397">0</div>
+                <div class="stat-label">購書雅資（元）</div>
+            </div>
+        </div>
+        <div class="peak-banner">
+            🔥 全年書香最盛之時：<b>2026.04中</b>，闔府單旬共讀完 <b>30</b> 冊！
+        </div>
+    </section>
+
+    <!-- 第三幕：年度读书王 -->
+    <section class="reveal">
+        <h2 class="sec-heading">二 · 年度耕讀魁首</h2>
+        <div class="awards-grid">
+            
+            <div class="award-card reveal">
+                <div class="award-badge">👑 年度卷王 · 破万卷</div>
+                <div class="award-winner">🐤盈生</div>
+                <div class="award-metric">154 卷</div>
+                <div class="award-sub">实读册数冠绝阖府</div>
+            </div>
+            
+            <div class="award-card reveal">
+                <div class="award-badge">☀️ 大日煌煌 · 积善王</div>
+                <div class="award-winner">🐤盈生</div>
+                <div class="award-metric">154 积分</div>
+                <div class="award-sub">长幼同修功德第一</div>
+            </div>
+            
+            <div class="award-card reveal">
+                <div class="award-badge">🕯️ 岁寒松柏 · 恒心王</div>
+                <div class="award-winner">🏔️致虚</div>
+                <div class="award-metric">坚持 28 旬</div>
+                <div class="award-sub">耕读不辍旬数最多</div>
+            </div>
+            
+            <div class="award-card reveal">
+                <div class="award-badge">📜 浩如烟海 · 厚积王</div>
+                <div class="award-winner">🏔️致虚</div>
+                <div class="award-metric">23,297 页</div>
+                <div class="award-sub">累计披阅字页最丰</div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 第四幕：最受欢迎的书与作者 -->
+    <section class="reveal">
+        <h2 class="sec-heading">三 · 闔府共賞佳作</h2>
+        <div class="pop-books-grid">
+            
+        <div class="pop-book-card reveal" style="transition-delay: 0.1s;">
+            <div class="rank-ribbon">榜第 1</div>
+            <div class="cover-box">
+                <img src="./books/在峡江的转弯处.webp" alt="在峡江的转弯处">
+            </div>
+            <div class="book-info">
+                <div class="book-title">《在峡江的转弯处》</div>
+                <div class="book-author">陈行甲</div>
+                <div class="book-readers">共 <b>5</b> 人同读（5 遍）<br><span>🏔️致虚、🎋清一、🌲抱朴、🐦‍🔥凤书、🌊善下</span></div>
+            </div>
+        </div>
+        
+        <div class="pop-book-card reveal" style="transition-delay: 0.2s;">
+            <div class="rank-ribbon">榜第 2</div>
+            <div class="cover-box">
+                <img src="./books/我和琉璃的山居四季.webp" alt="我和琉璃的山居四季">
+            </div>
+            <div class="book-info">
+                <div class="book-title">《我和琉璃的山居四季》</div>
+                <div class="book-author">拾落</div>
+                <div class="book-readers">共 <b>4</b> 人同读（4 遍）<br><span>🎋清一、💰锦安、🏔️致虚、🐦‍🔥凤书</span></div>
+            </div>
+        </div>
+        
+        <div class="pop-book-card reveal" style="transition-delay: 0.30000000000000004s;">
+            <div class="rank-ribbon">榜第 3</div>
+            <div class="cover-box">
+                <img src="./books/年过五十，我决定离家出走.webp" alt="年过五十，我决定离家出走">
+            </div>
+            <div class="book-info">
+                <div class="book-title">《年过五十，我决定离家出走》</div>
+                <div class="book-author">苏敏</div>
+                <div class="book-readers">共 <b>4</b> 人同读（4 遍）<br><span>🏔️致虚、🎋清一、🌲抱朴、🐦‍🔥凤书</span></div>
+            </div>
+        </div>
+        
+        <div class="pop-book-card reveal" style="transition-delay: 0.4s;">
+            <div class="rank-ribbon">榜第 4</div>
+            <div class="cover-box">
+                <img src="./books/少有人走的路.webp" alt="少有人走的路">
+            </div>
+            <div class="book-info">
+                <div class="book-title">《少有人走的路》</div>
+                <div class="book-author">[美]M.斯科特.派克</div>
+                <div class="book-readers">共 <b>4</b> 人同读（4 遍）<br><span>🎋清一、💰锦安、🏔️致虚、🪨卓恒</span></div>
+            </div>
+        </div>
+        
+        <div class="pop-book-card reveal" style="transition-delay: 0.5s;">
+            <div class="rank-ribbon">榜第 5</div>
+            <div class="cover-box">
+                <img src="./books/咸的玩笑.webp" alt="咸的玩笑">
+            </div>
+            <div class="book-info">
+                <div class="book-title">《咸的玩笑》</div>
+                <div class="book-author">刘震云</div>
+                <div class="book-readers">共 <b>4</b> 人同读（4 遍）<br><span>🏔️致虚、🎋清一、🌲抱朴、🐦‍🔥凤书</span></div>
+            </div>
+        </div>
+        
+        <div class="pop-book-card reveal" style="transition-delay: 0.6000000000000001s;">
+            <div class="rank-ribbon">榜第 6</div>
+            <div class="cover-box">
+                <img src="./books/盐镇.webp" alt="盐镇">
+            </div>
+            <div class="book-info">
+                <div class="book-title">《盐镇》</div>
+                <div class="book-author">易小荷</div>
+                <div class="book-readers">共 <b>4</b> 人同读（4 遍）<br><span>🏔️致虚、🎋清一、🌲抱朴、🐦‍🔥凤书</span></div>
+            </div>
+        </div>
+        
+        </div>
+        <div class="author-cloud">
+            <span style="color:var(--gold); font-size:18px; align-self:center;">年度最愛名家：</span>
+            <span class='author-pill' style='font-size: 28px;'>[英]罗杰.哈格里维斯 <small>×61</small></span><span class='author-pill' style='font-size: 28px;'>[美]乔安娜·柯尔 <small>×22</small></span><span class='author-pill' style='font-size: 28px;'>陈磊 <small>×21</small></span><span class='author-pill' style='font-size: 28px;'>[英]罗杰·哈格里维斯 <small>×19</small></span><span class='author-pill' style='font-size: 28px;'>吴承恩 <small>×17</small></span>
+        </div>
+    </section>
+
+    <!-- 第五幕：全员年度书墙 -->
+    <section class="reveal" style="min-height: auto;">
+        <h2 class="sec-heading">四 · 諸君年度書牆</h2>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🐤盈生</div>
+                <div class="m-stats">读完 <b>154</b> 卷 · 积分 <b>154</b> · 耕读 <b>25</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/我们的太阳系.webp' title='我们的太阳系 ([俄]伊莲娜·乌利耶娃)'><img class='mini-cover' src='./books/小恒星的漂亮朋友.webp' title='小恒星的漂亮朋友 ([俄罗斯]伊莲娜.乌利耶娃+安娜.玛玛耶娃)'><img class='mini-cover' src='./books/荒唐先生.webp' title='荒唐先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/失落的一角遇见大圆满.webp' title='失落的一角遇见大圆满 ([美]谢尔·希尔弗斯坦)'><img class='mini-cover' src='./books/帮倒忙小姐.webp' title='帮倒忙小姐 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/忙碌先生.webp' title='忙碌先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/闪光小姐.webp' title='闪光小姐 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/柔韧小姐.webp' title='柔韧小姐 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/瘦先生.webp' title='瘦先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/害羞小姐.webp' title='害羞小姐 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/酷帅先生.webp' title='酷帅先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/喷嚏先生.webp' title='喷嚏先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/生日先生.webp' title='生日先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/魔法小姐.webp' title='魔法小姐 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/公主小姐.webp' title='公主小姐 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/强壮先生.webp' title='强壮先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/高先生.webp' title='高先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/安静先生.webp' title='安静先生 ([英]罗杰.哈格里维斯)'><div class='more-ellipsis' title='其余 136 卷未一一列举'>⋯<br><small>余136卷</small></div></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🐦‍🔥凤书</div>
+                <div class="m-stats">读完 <b>19</b> 卷 · 积分 <b>114</b> · 耕读 <b>17</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/乱时候，穷时候.webp' title='乱时候，穷时候 (姜淑梅)'><img class='mini-cover' src='./books/乱时候，穷时候.webp' title='乱时候，穷时候 (姜淑梅)'><img class='mini-cover' src='./books/平如美棠，我俩的故事.webp' title='平如美棠，我俩的故事 (饶平如)'><img class='mini-cover' src='./books/我们仨.webp' title='我们仨 (杨绛)'><img class='mini-cover' src='./books/年过五十，我决定离家出走.webp' title='年过五十，我决定离家出走 (苏敏)'><img class='mini-cover' src='./books/有一天，妈妈老了.webp' title='有一天，妈妈老了 (洪荣女)'><img class='mini-cover' src='./books/在峡江的转弯处.webp' title='在峡江的转弯处 (陈行甲)'><img class='mini-cover' src='./books/我和琉璃的山居四季.webp' title='我和琉璃的山居四季 (拾落)'><img class='mini-cover' src='./books/秋园.webp' title='秋园 (杨本芬)'><img class='mini-cover' src='./books/浮木.webp' title='浮木 (杨本芬)'><img class='mini-cover' src='./books/我本芬芳.webp' title='我本芬芳 (杨本芬)'><img class='mini-cover' src='./books/我的母亲做保洁.webp' title='我的母亲做保洁 (张小满)'><img class='mini-cover' src='./books/城南旧事.webp' title='城南旧事 (林海音)'><img class='mini-cover' src='./books/小镇喧嚣.webp' title='小镇喧嚣 (吴毅)'><img class='mini-cover' src='./books/工厂女孩.webp' title='工厂女孩 (丁燕)'><img class='mini-cover' src='./books/无国界病人.webp' title='无国界病人 (师永刚)'><img class='mini-cover' src='./books/咸的玩笑.webp' title='咸的玩笑 (刘震云)'><img class='mini-cover' src='./books/盐镇.webp' title='盐镇 (易小荷)'><div class='more-ellipsis' title='其余 1 卷未一一列举'>⋯<br><small>余1卷</small></div></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🏔️致虚</div>
+                <div class="m-stats">读完 <b>89</b> 卷 · 积分 <b>89</b> · 耕读 <b>28</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/Condensed Matter Physics.webp' title='Condensed Matter Physics (Ross H. McKenzie)'><img class='mini-cover' src='./books/Writing Science.webp' title='Writing Science (Joshua Schimel)'><img class='mini-cover' src='./books/中国文化的深层结构.webp' title='中国文化的深层结构 (孙隆基)'><img class='mini-cover' src='./books/一句顶一万句.webp' title='一句顶一万句 (刘震云)'><img class='mini-cover' src='./books/失落的一角遇见大圆满.webp' title='失落的一角遇见大圆满 ([美]谢尔·希尔弗斯坦)'><img class='mini-cover' src='./books/送你一颗子弹.webp' title='送你一颗子弹 (刘瑜)'><img class='mini-cover' src='./books/坟.webp' title='坟 (鲁迅)'><img class='mini-cover' src='./books/Proton Therapy.webp' title='Proton Therapy (Steven J Frank MD FACR+X. Ronald Zhu phD)'><img class='mini-cover' src='./books/半小时漫画中国哲学史（全2册）.webp' title='半小时漫画中国哲学史（全2册） (陈磊·半小时漫画团队)'><img class='mini-cover' src='./books/野草.webp' title='野草 (鲁迅)'><img class='mini-cover' src='./books/人类简史-人类的诞生.webp' title='人类简史-人类的诞生 (作者们)'><img class='mini-cover' src='./books/断舍离.webp' title='断舍离 ([日本]山下英子)'><img class='mini-cover' src='./books/伊斯兰教什叶派.webp' title='伊斯兰教什叶派 ([伊朗]阿拉玛·塔巴塔巴伊)'><img class='mini-cover' src='./books/The Economist 2026-03-28.webp' title='The Economist 2026-03-28'><img class='mini-cover' src='./books/平如美棠，我俩的故事.webp' title='平如美棠，我俩的故事 (饶平如)'><img class='mini-cover' src='./books/人间小满.webp' title='人间小满 (姑苏阿焦 / 焦佃毅)'><img class='mini-cover' src='./books/Counselling for Toads.webp' title='Counselling for Toads ([英]Robert de Board)'><img class='mini-cover' src='./books/我和琉璃的山居四季.webp' title='我和琉璃的山居四季 (拾落)'><div class='more-ellipsis' title='其余 71 卷未一一列举'>⋯<br><small>余71卷</small></div></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🌲抱朴</div>
+                <div class="m-stats">读完 <b>18</b> 卷 · 积分 <b>54</b> · 耕读 <b>17</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/小镇喧嚣.webp' title='小镇喧嚣 (吴毅)'><img class='mini-cover' src='./books/蔡康永的说话之道.webp' title='蔡康永的说话之道 (蔡康永)'><img class='mini-cover' src='./books/养心的妙药.webp' title='养心的妙药 (毕淑敏)'><img class='mini-cover' src='./books/情的菩提.webp' title='情的菩提 (林清玄)'><img class='mini-cover' src='./books/潜规则.webp' title='潜规则 (吴思)'><img class='mini-cover' src='./books/置身事内.webp' title='置身事内 (兰小欢)'><img class='mini-cover' src='./books/在峡江的转弯处.webp' title='在峡江的转弯处 (陈行甲)'><img class='mini-cover' src='./books/年过五十，我决定离家出走.webp' title='年过五十，我决定离家出走 (卓夕琳)'><img class='mini-cover' src='./books/一本书看懂地缘世界.webp' title='一本书看懂地缘世界 (王伟)'><img class='mini-cover' src='./books/粮食、运河与白银.webp' title='粮食、运河与白银 (波音)'><img class='mini-cover' src='./books/货币.webp' title='货币 (《货币》纪录片主创团队著)'><img class='mini-cover' src='./books/蹉跎坡旧事.webp' title='蹉跎坡旧事 (沈博爱)'><img class='mini-cover' src='./books/何以中国.webp' title='何以中国 (许宏)'><img class='mini-cover' src='./books/咸的玩笑.webp' title='咸的玩笑 (刘震云)'><img class='mini-cover' src='./books/置身事内.webp' title='置身事内 (兰小欢)'><img class='mini-cover' src='./books/曾国藩（血祭）.webp' title='曾国藩（血祭） (唐浩明)'><img class='mini-cover' src='./books/曾国藩（野焚）.webp' title='曾国藩（野焚） (唐浩明)'><img class='mini-cover' src='./books/盐镇.webp' title='盐镇 (易小荷)'></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🎋清一</div>
+                <div class="m-stats">读完 <b>51</b> 卷 · 积分 <b>51</b> · 耕读 <b>25</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/1984.webp' title='1984 ([英]乔治·奥威尔)'><img class='mini-cover' src='./books/中华玄机.webp' title='中华玄机 (王蒙)'><img class='mini-cover' src='./books/命若琴弦.webp' title='命若琴弦 (史铁生)'><img class='mini-cover' src='./books/论大战略.webp' title='论大战略 ([美]约翰.刘易斯.加迪斯)'><img class='mini-cover' src='./books/恒河的女儿.webp' title='恒河的女儿 ([印]贝碧·哈尔德)'><img class='mini-cover' src='./books/失落的一角遇见大圆满.webp' title='失落的一角遇见大圆满 ([美]谢尔·希尔弗斯坦)'><img class='mini-cover' src='./books/荒唐先生.webp' title='荒唐先生 ([英]罗杰.哈格里维斯)'><img class='mini-cover' src='./books/我和琉璃的山居四季.webp' title='我和琉璃的山居四季 (拾落)'><img class='mini-cover' src='./books/二千年间.webp' title='二千年间 (胡绳)'><img class='mini-cover' src='./books/平如美棠，我俩的故事.webp' title='平如美棠，我俩的故事 (饶平如)'><img class='mini-cover' src='./books/在峡江的转弯处.webp' title='在峡江的转弯处 (陈行甲)'><img class='mini-cover' src='./books/半小时漫画中国史0.webp' title='半小时漫画中国史0 (陈磊.半小时漫画团队)'><img class='mini-cover' src='./books/半小时漫画中国史1.webp' title='半小时漫画中国史1 (二混子)'><img class='mini-cover' src='./books/半小时漫画中国史2.webp' title='半小时漫画中国史2 (陈磊)'><img class='mini-cover' src='./books/半小时漫画中国史3.webp' title='半小时漫画中国史3 (陈磊)'><img class='mini-cover' src='./books/半小时漫画中国史4.webp' title='半小时漫画中国史4 (陈磊)'><img class='mini-cover' src='./books/半小时漫画中国史5.webp' title='半小时漫画中国史5 (陈磊)'><img class='mini-cover' src='./books/半小时漫画中国史（番外篇）.webp' title='半小时漫画中国史（番外篇） (陈磊)'><div class='more-ellipsis' title='其余 33 卷未一一列举'>⋯<br><small>余33卷</small></div></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🌊善下</div>
+                <div class="m-stats">读完 <b>7</b> 卷 · 积分 <b>42</b> · 耕读 <b>7</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/活着.webp' title='活着 (余华)'><img class='mini-cover' src='./books/我在北京送快递.webp' title='我在北京送快递'><img class='mini-cover' src='./books/许三观卖血记.webp' title='许三观卖血记 (余华)'><img class='mini-cover' src='./books/我是寨子里长大的女孩.webp' title='我是寨子里长大的女孩 (扎十一惹)'><img class='mini-cover' src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgICAgICA8ZGVmcz4KICAgICAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTM2MzYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwZDFiMmEiLz4KICAgICAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgICA8L2RlZnM+CiAgICAgICAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPgogICAgICAgIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxMzQiIGhlaWdodD0iMTg0IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4xNSkiLz4KICAgICAgICA8dGV4dCBmb250LWZhbWlseT0iJ05vdG8gU2VyaWYgQ0pLIFNDJywnU291cmNlIEhhbiBTZXJpZiBTQycsJ0dlb3JnaWEnLHNlcmlmIiBmb250LXNpemU9IjI0IiAKICAgICAgICAgICAgICBmaWxsPSIjZTBlMWRkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgc3R5bGU9IndyaXRpbmctbW9kZTogdmVydGljYWwtcmw7Ij48dHNwYW4geD0iNzUuMCIgeT0iNTAlIj7pqobpqbznpaXlrZA8L3RzcGFuPjwvdGV4dD4KICAgIDwvc3ZnPg==' title='骆驼祥子'><img class='mini-cover' src='./books/在峡江的转弯处.webp' title='在峡江的转弯处 (陈行甲)'><img class='mini-cover' src='./books/枪炮、病菌与钢铁.webp' title='枪炮、病菌与钢铁 (贾雷德·戴蒙德)'></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🦁西翁</div>
+                <div class="m-stats">读完 <b>31</b> 卷 · 积分 <b>31</b> · 耕读 <b>18</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/课本里的古诗词.webp' title='课本里的古诗词 (谢琰)'><img class='mini-cover' src='./books/三体1.webp' title='三体1 (刘慈欣)'><img class='mini-cover' src='./books/豆包AI赚钱手册.webp' title='豆包AI赚钱手册'><img class='mini-cover' src='./books/三体2.webp' title='三体2 (刘慈欣)'><img class='mini-cover' src='./books/装修常用数据图解.webp' title='装修常用数据图解 (杨文英)'><img class='mini-cover' src='./books/户型优化理想格局改造攻略.webp' title='户型优化理想格局改造攻略 (陈放，汪格)'><img class='mini-cover' src='./books/装修施工完全手册.webp' title='装修施工完全手册 (尤呢呢)'><img class='mini-cover' src='./books/职场AI效率提升一本通.webp' title='职场AI效率提升一本通 (王林，何平，郭龙)'><img class='mini-cover' src='./books/AI实操大全.webp' title='AI实操大全 (王晓蕾，姜旬恂，王悠)'><img class='mini-cover' src='./books/现代无人机鉴赏（珍藏版）.webp' title='现代无人机鉴赏（珍藏版） (《深度文化》编委会)'><img class='mini-cover' src='./books/人生“歪”理，“歪”得很有道理.webp' title='人生“歪”理，“歪”得很有道理 (多嘴鸭)'><img class='mini-cover' src='./books/手机断舍离.webp' title='手机断舍离 ([美]凯瑟琳·普赖斯)'><img class='mini-cover' src='./books/一本书读懂建设工程.webp' title='一本书读懂建设工程 (李祥军，亓霞，王元华，解本政)'><img class='mini-cover' src='./books/建筑构法.webp' title='建筑构法 ([日]大野隆司)'><img class='mini-cover' src='./books/建设工程全流程实务指引.webp' title='建设工程全流程实务指引 (张莹琳)'><img class='mini-cover' src='./books/半小时漫画世界史.webp' title='半小时漫画世界史 (陈磊)'><img class='mini-cover' src='./books/半小时漫画世界史2.webp' title='半小时漫画世界史2 (陈磊)'><img class='mini-cover' src='./books/半小时漫画中国地理1.webp' title='半小时漫画中国地理1 (陈磊)'><div class='more-ellipsis' title='其余 13 卷未一一列举'>⋯<br><small>余13卷</small></div></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">💰锦安</div>
+                <div class="m-stats">读完 <b>17</b> 卷 · 积分 <b>17</b> · 耕读 <b>15</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/呐喊·彷徨.webp' title='呐喊·彷徨 (鲁迅)'><img class='mini-cover' src='./books/1984（锦安）.webp' title='1984（锦安） ([英]乔治·奥威尔)'><img class='mini-cover' src='./books/福尔摩斯探案全集第一册.webp' title='福尔摩斯探案全集第一册 ([英]亚瑟·柯南·道尔)'><img class='mini-cover' src='./books/福尔摩斯探案全集第二册.webp' title='福尔摩斯探案全集第二册 ([英]亚瑟·柯南·道尔)'><img class='mini-cover' src='./books/半小时漫画世界史.webp' title='半小时漫画世界史 (陈磊)'><img class='mini-cover' src='./books/福尔摩斯探案全集第三册.webp' title='福尔摩斯探案全集第三册 ([英]亚瑟·柯南·道尔)'><img class='mini-cover' src='./books/福尔摩斯探案全集第四册.webp' title='福尔摩斯探案全集第四册'><img class='mini-cover' src='./books/枪炮、病菌与钢铁.webp' title='枪炮、病菌与钢铁 (贾雷德·戴蒙德)'><img class='mini-cover' src='./books/我和琉璃的山居四季.webp' title='我和琉璃的山居四季 (拾落)'><img class='mini-cover' src='./books/自卑与超越.webp' title='自卑与超越 (阿尔弗雷德·阿德勒)'><img class='mini-cover' src='./books/少有人走的路.webp' title='少有人走的路 (〔美〕M.ScoH Peck)'><img class='mini-cover' src='./books/时间贫困.webp' title='时间贫困 (〔英〕凯茜·霍姆斯)'><img class='mini-cover' src='./books/疯狂的心脏.webp' title='疯狂的心脏 (〔美〕比尔·舒特)'><img class='mini-cover' src='./books/文化的演化：民众动机正在重塑世界.webp' title='文化的演化：民众动机正在重塑世界 (〔美〕罗纳德·英格尔哈特)'><img class='mini-cover' src='./books/命运之痒：蚊子如何塑造人类历史.webp' title='命运之痒：蚊子如何塑造人类历史 (〔美〕罗纳德·英格尔哈特)'><img class='mini-cover' src='./books/当我谈跑步时，我谈些什么.webp' title='当我谈跑步时，我谈些什么 (村上春树)'><img class='mini-cover' src='./books/如何阅读一本书.webp' title='如何阅读一本书 ([美〕莫提默·J.艾德勒 查尔斯·范多伦)'></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🪨卓恒</div>
+                <div class="m-stats">读完 <b>9</b> 卷 · 积分 <b>9</b> · 耕读 <b>9</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/少有人走的路.webp' title='少有人走的路 ([美] M·斯科特·派克)'><img class='mini-cover' src='./books/富爸爸财务自由之路.webp' title='富爸爸财务自由之路 (罗伯特·托鲁·清崎)'><img class='mini-cover' src='./books/明朝那些事儿第一部.webp' title='明朝那些事儿第一部 (当年明月)'><img class='mini-cover' src='./books/明朝那些事儿第二部.webp' title='明朝那些事儿第二部 (石悦)'><img class='mini-cover' src='./books/明朝那些事儿第三部.webp' title='明朝那些事儿第三部 (石悦)'><img class='mini-cover' src='./books/明朝那些事儿第四部.webp' title='明朝那些事儿第四部 (石悦)'><img class='mini-cover' src='./books/明朝那些事儿第五部.webp' title='明朝那些事儿第五部 (当年明月)'><img class='mini-cover' src='./books/明朝那些事儿第六部.webp' title='明朝那些事儿第六部 (当年明月)'><img class='mini-cover' src='./books/明朝那些事儿第七部.webp' title='明朝那些事儿第七部 (当年明月)'></div>
+        </div>
+        
+        <div class="member-row reveal">
+            <div class="member-profile">
+                <div class="m-name">🌒若缺</div>
+                <div class="m-stats">读完 <b>1</b> 卷 · 积分 <b>1</b> · 耕读 <b>1</b> 旬</div>
+            </div>
+            <div class="member-shelf"><img class='mini-cover' src='./books/局外人(江苏2025).webp' title='局外人(江苏2025) ([法]阿尔贝·加缪/李玉民译)'></div>
+        </div>
+        
+    </section>
+</div>
+
+<script>
+    // 1. 滚动渐入与数字滚动动画
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                entry.target.querySelectorAll('.count-up').forEach(el => {
+                    if (!el.dataset.done) {
+                        el.dataset.done = "true";
+                        animateNumber(el, parseInt(el.dataset.target));
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function animateNumber(el, target) {
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 45));
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                el.innerText = target.toLocaleString();
+                clearInterval(timer);
+            } else {
+                el.innerText = current.toLocaleString();
+            }
+        }, 25);
+    }
+
+    // 2. 金箔粒子特效
+    const canvas = document.getElementById('gold-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 45; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.5 + 0.8,
+            vy: Math.random() * 0.6 + 0.2,
+            vx: (Math.random() - 0.5) * 0.4,
+            alpha: Math.random() * 0.6 + 0.2
+        });
+    }
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(230, 184, 92, ${p.alpha})`;
+            ctx.fill();
+            p.y += p.vy;
+            p.x += p.vx;
+            if (p.y > canvas.height) p.y = 0;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.x < 0) p.x = canvas.width;
+        });
+        requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // 3. 导出年度长图
+    function exportReport() {
+        const bar = document.querySelector('.floating-bar');
+        bar.style.display = 'none';
+        // 截图前强制展开所有动画元素
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        document.querySelectorAll('.count-up').forEach(el => el.innerText = parseInt(el.dataset.target).toLocaleString());
+        
+        html2canvas(document.querySelector('#report-capture'), {
+            scale: 2,
+            backgroundColor: '#12181b',
+            useCORS: true
+        }).then(canvas => {
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = '2026传家耕读录年度报告.png';
+            a.click();
+            bar.style.display = 'flex';
+        });
+    }
+</script>
+</body>
+</html>
