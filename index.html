@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>📖 好好学习 天天向上</title>
 <style>
-/* 核心重置 */
 #notebook-container .rendered_html *,
 .rendered_html * {
     box-sizing: border-box !important;
@@ -17,35 +16,25 @@
     font-weight: normal; font-style: normal; font-display: swap;
 }
 
-/* 全局正文：使用 YanTi */
 body, .log-body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont,
                  "PingFang SC", "Hiragino Sans GB",
-                 "Microsoft YaHei", sans-serif，'YanTi', -apple-system, BlinkMacSystemFont, sans-serif !important;
+                 "Microsoft YaHei", sans-serif, 'YanTi' !important;
     line-height: 1.8;
     background-color: #fdfaf7;
     color: #444;
 }
 
-/* 针对所有标题的统一设置 */
 h1, h2, h3 {
-    font-family: 'YanTi', "Microsoft YaHei", sans-serif !important; /* 强制使用燕体 */
-    text-align: center;      /* 居中 */
-    color: #b03060;          /* 你的指定颜色 */
-    margin-bottom: 10px;     /* 下外边距 */
-    font-weight: normal;     /* 艺术字体通常不需要额外加粗 */
+    font-family: 'YanTi', "Microsoft YaHei", sans-serif !important;
+    text-align: center;
+    color: #b03060;
+    margin-bottom: 10px;
+    font-weight: normal;
 }
 
-/* 如果想让 h1 更大一点 */
-h1 {
-    font-size: 2.5em; 
-    margin-top: 0.1px;
-}
-
-/* 如果想让 h2 稍微小一点 */
-h2 {
-    font-size: 1.7em;
-}
+h1 { font-size: 2.5em; margin-top: 0.1px; }
+h2 { font-size: 1.7em; }
 
 .log-body {
     padding: 30px 15px;
@@ -54,14 +43,11 @@ h2 {
     border-radius: 15px;
 }
 
-/* 核心修改：开发日志部分使用系统字体并缩小 */
-.timeline-container, 
-#todo-list {
+.timeline-container, #todo-list {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 0.8em !important;
 }
 
-/* 标题样式 */
 h1, h2, h3, .section-title {
     font-family: 'YanTi', serif !important;
     text-align: center !important;
@@ -77,7 +63,6 @@ h1, h2, h3, .section-title {
     display: block !important;
 }
 
-/* 时间轴样式保持漂亮版 */
 .timeline-container { position: relative !important; padding: 10px 0 !important; }
 .timeline-item { display: flex !important; position: relative !important; margin-bottom: 0 !important; }
 .timeline-left { position: relative !important; width: 60px !important; flex-shrink: 0 !important; display: flex !important; justify-content: center !important; }
@@ -87,13 +72,12 @@ h1, h2, h3, .section-title {
 .timeline-right { flex: 1 !important; padding-bottom: 30px !important; }
 .timeline-card { background: #ffffff !important; border-radius: 12px !important; padding: 20px !important; box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important; border: 1px solid #f0f0f0 !important; transition: all 0.3s ease !important; margin-left: 10px !important; }
 .timeline-card:hover { transform: translateY(-5px) !important; box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important; }
-.timeline-date { display: inline-block !important; background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%) !important; color: white !important; padding: 3px 15px !important; border-radius: 20px !important; font-weight: bold !important; margin-bottom: 15px !important; font-size: 0.9em !important;}
+.timeline-date { display: inline-block !important; background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%) !important; color: white !important; padding: 3px 15px !important; border-radius: 20px !important; font-weight: bold !important; margin-bottom: 15px !important; font-size: 0.9em !important; }
 .timeline-list { margin: 0 !important; padding: 0 !important; list-style: none !important; }
-.timeline-list li { margin-bottom: 10px !important; display: flex !important; align-items: center !important; font-size: 0.8em !important; /* 调整日志详情文字大小 */}
+.timeline-list li { margin-bottom: 10px !important; display: flex !important; align-items: center !important; font-size: 0.8em !important; }
 .timeline-list li s { color: #b2bec3 !important; text-decoration: line-through !important; }
 .list-icon { color: #00b894 !important; font-weight: bold !important; margin-right: 10px !important; }
 
-/* 待办列表样式 */
 #todo-list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; gap: 15px !important; padding: 0 !important; list-style: none !important; }
 #todo-list li { background: #fff !important; padding: 15px 20px !important; border-radius: 10px !important; border-left: 5px solid #fab1a0 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; display: flex !important; align-items: center !important; transition: all 0.3s ease !important; }
 #todo-list li:hover { transform: translateX(5px) !important; box-shadow: 0 5px 15px rgba(0,0,0,0.08) !important; }
@@ -101,17 +85,16 @@ h1, h2, h3, .section-title {
 
 @media (max-width: 600px) { .timeline-left { width: 40px !important; } #todo-list { grid-template-columns: 1fr !important; } }
 
-
 .reading-section {
     max-width: 600px;
     margin: 5px auto;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "STKaiti", "KaiTi", "Microsoft YaHei", serif;
-      display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* 每行两个，等宽 */
-  gap: 5px;  /* 卡片间距 */
-  }
-  
-  .link-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.link-card {
     display: block;
     text-align: center;
     text-decoration: none;
@@ -120,152 +103,196 @@ h1, h2, h3, .section-title {
     border-radius: 12px;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     border: 1px solid transparent;
-  }
-
-   /* .reading-section > *:nth-child(1) { display: none; } */
-  /* 第一行：沉稳水系 */
-  .card-1 { color: #2c3e50; background: linear-gradient(to right, #fdfbfb 0%, #ebedee 100%); }
-  .card-1:hover { transform: scale(1.02); border-color: #95a5a6; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-  
-  /* 第二行：涅槃火系 */
-  .card-2 { color: #d35400; background: linear-gradient(120deg, #fff5e6 0%, #ffecb3 100%); }
-  .card-2:hover { transform: scale(1.02); border-color: #f39c12; box-shadow: 0 10px 20px rgba(243, 156, 18, 0.1); }
-  
-  /* 第三行：清新书香 */
-  .card-3 { color: #27ae60; background: linear-gradient(to right, #f0f9f4 0%, #e8f5e9 100%); }
-  .card-3:hover { transform: scale(1.02); border-color: #2ecc71; box-shadow: 0 10px 20px rgba(46, 204, 113, 0.1); }
-
-  /*.emoji-span { margin: 0 5px; transition: 0.3s; } */
-  .link-card:hover .emoji-span { filter: drop-shadow(0 0 5px rgba(0,0,0,0.2)); }
-
-
-.progress-container {
-    /* 1. 减少宽度：从 600px 缩小到 500px，让大框变窄 */
-    max-width: 600px; 
-    
-    /* 2. 减少上下外边距：从 20px 减为 10px，让大框离页面顶部更近 */
-    margin: 20px auto; 
-    
-    /* 3. 减少内边距：从 20px 减为 12px，让进度条更靠近大框边缘 */
-    padding: 3px 3px;
-    
-    /* 4. 半透明效果 */
-    background: rgba(255, 255, 255, 0.4); 
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    
-    /* 确保内部负边距生效，不超出圆角 */
-    overflow: hidden; 
 }
-</style>
 
+.card-1 { color: #2c3e50; background: linear-gradient(to right, #fdfbfb 0%, #ebedee 100%); }
+.card-1:hover { transform: scale(1.02); border-color: #95a5a6; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+.card-2 { color: #d35400; background: linear-gradient(120deg, #fff5e6 0%, #ffecb3 100%); }
+.card-2:hover { transform: scale(1.02); border-color: #f39c12; box-shadow: 0 10px 20px rgba(243, 156, 18, 0.1); }
+.card-3 { color: #27ae60; background: linear-gradient(to right, #f0f9f4 0%, #e8f5e9 100%); }
+.card-3:hover { transform: scale(1.02); border-color: #2ecc71; box-shadow: 0 10px 20px rgba(46, 204, 113, 0.1); }
+.link-card:hover .emoji-span { filter: drop-shadow(0 0 5px rgba(0,0,0,0.2)); }
+
+/* --- 1:1 热力图转置卡片容器 --- */
+.progress-container {
+    max-width: 600px;
+    margin: 16px auto;
+    padding: 12px 16px 18px 16px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    overflow-x: auto;
+}
+
+.hm-xun-title {
+    text-align: center;
+    font-size: 0.95em;
+    color: #8B4513;
+    font-weight: 500;
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+
+.hm-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+}
+
+.hm-header-row {
+    margin: 0 0 4px 0;
+}
+
+.hm-emoji {
+    font-size: 1.35em;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.hm-grid {
+    display: flex;
+    gap: 6px;
+}
+
+.hm-date-num {
+    width: 44px;
+    text-align: center;
+    font-size: 0.9em;
+    color: #2c3e50;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+
+.hm-cell {
+    width: 44px;
+    height: 44px;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.12s ease;
+}
+
+.hm-cell:hover {
+    transform: scale(1.08);
+    z-index: 2;
+}
+
+/* 与 heat_map 一致的双层金框 */
+.hm-note-frame {
+    box-shadow:
+        inset 0 0 0 2px #ffffff,
+        inset 0 0 0 4px #FFD700,
+        0 0 0 2px #DAA520;
+    z-index: 1;
+}
+
+/* 灰色 × 符号 */
+.hm-cross {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: rgba(150, 150, 150, 0.6);
+    line-height: 1;
+    user-select: none;
+}
+
+/* 读完书的 Emoji */
+.hm-finish-emoji {
+    font-size: 1.3em;
+    line-height: 1;
+    user-select: none;
+}
+
+/* 笔记弹窗 */
+#note-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+#note-box {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    max-height: 70vh;
+    overflow-y: auto;
+    font-size: 0.95em;
+    line-height: 1.6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* 手机端自适应缩小格子，防止横向滚动 */
+@media (max-width: 580px) {
+    .progress-container { padding: 10px 8px 14px 8px; }
+    .hm-row { gap: 4px; margin: 4px 0; }
+    .hm-grid { gap: 4px; }
+    .hm-emoji { width: 22px; font-size: 1.1em; }
+    .hm-date-num { width: 28px; font-size: 0.78em; }
+    .hm-cell { width: 28px; height: 28px; }
+    .hm-cross { font-size: 1.15em; }
+    .hm-finish-emoji { font-size: 0.95em; }
+}
 </style>
 </head>
 <body>
 
+<h2 align="center" style="font-family: 'YanTi'"><a href="https://wj.qq.com/s2/26058833/8s0i/" style="text-decoration: none;">记录·生活·时光</a></h2>
 
-
-<h2 align="center" style="font-family: 'YanTi'" ><a href="https://wj.qq.com/s2/26058833/8s0i/" 
-style="text-decoration: none; ">记录·生活·时光</a></h2>
-
-
-<!-- <h3 align="center">❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁<br>❁涓滴<a href="laishilu.html"    //https://www.wjx.top/vm/OMT25NM.aspx#
-class="reading-link" style="text-decoration: none;">💧</a>✧流衍<a href="reading_board.html" 
-class="reading-link" style="text-decoration: none;">🌊</a>✧涵泳<a href="bookshelf.html" class="reading-link" // 🚣🏞️
-style="text-decoration: none;">🐳</a>✧浩瀚<a href="world_reading_map.html" class="reading-link" style="text-decoration: none;">🌏</a>❁
-<br>❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁❁</h3> -->
-
-
-
-
-<div style="text-align: center; margin: 0px auto; max-width: 600px; font-family: 'YanTi','STKaiti', 'KaiTi', serif; padding: 0px 0;" >
-  
+<div style="text-align: center; margin: 0px auto; max-width: 600px; font-family: 'YanTi','STKaiti', 'KaiTi', serif; padding: 0px 0;">
   <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1.1em; flex-wrap: nowrap;">
-    
     <span style="color: #0077b6; opacity: 0.4; font-family: Arial; font-weight: normal; margin-right: 2px;">○</span>
     <a href="laishilu.html" style="text-decoration: none; color: #0077b6; white-space: nowrap; transition: 0.3s;" onmouseover="this.style.color='#00b4d8'" onmouseout="this.style.color='#0077b6'">涓滴💧</a>
-    
     <span style="color: #90e0ef; font-family: Arial; margin: 0 4px;">~</span>
-    
     <a href="reading_board.html" style="text-decoration: none; color: #0077b6; white-space: nowrap; transition: color 0.3s;" onmouseover="this.style.color='#00b4d8'" onmouseout="this.style.color='#0077b6'">流衍🌊</a>
-    
     <span style="color: #90e0ef; font-family: Arial; margin: 0 4px;">≈</span>
-    
     <a href="bookshelf.html" style="text-decoration: none; color: #0077b6; white-space: nowrap; transition: color 0.3s;" onmouseover="this.style.color='#00b4d8'" onmouseout="this.style.color='#0077b6'">涵泳🐳</a>
-    
     <span style="color: #48cae4; font-family: Arial; margin: 0 4px;">≋</span>
-    
     <a href="world_reading_map.html" style="text-decoration: none; color: #0077b6; white-space: nowrap; transition: color 0.3s;" onmouseover="this.style.color='#00b4d8'" onmouseout="this.style.color='#0077b6'">浩瀚🌏</a>
-
     <span style="color: #0077b6; opacity: 0.4; font-family: Arial; font-weight: normal; margin-right: 2px;">●</span>
-    
   </div>
-
 </div>
 
-<div class="progress-container">
-    <!--<h3 style="margin-top:0;">🛋️ 阅读进度 ⏳</h3> -->
-    
-     <!-- <h3 style="margin-top:0;">
-        <a href="reading_report.html" style="text-decoration: none;  color: #0077b6; white-space: nowrap; transition: 0.3s;" onmouseover="this.style.color='#00b4d8'" onmouseout="this.style.color='#0077b6'">
-            不积小流，无以成江海 <span class="emoji-span">👣</span>
-           <span style="display: inline-block; white-space: nowrap;">
-                <span style="display: inline-block; transform: rotate(90deg);">👣</span>
-                <span style="display: inline-block; transform: rotate(90deg);">👣</span>
-                <span style="display: inline-block; transform: rotate(90deg);">👣</span>
-            </span> 
-    </h3>-->
-    <a href="reading_report.html" style="text-decoration: none;">
-    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js" integrity="sha256-oy6Be7Eh6eiQFs5M7oXuPxxm9qbJXEtTpfSI93dW16Q=" crossorigin="anonymous"></script>                <div id="f1935d9e-efc5-417f-9f44-c3db9307780f" class="plotly-graph-div" style="height:485px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("f1935d9e-efc5-417f-9f44-c3db9307780f")) {                    Plotly.newPlot(                        "f1935d9e-efc5-417f-9f44-c3db9307780f",                        [{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#A7D3A6"],[0.6666666666666666,"#589056"],[1.0,"#2D4B2D"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3188\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3206\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.6min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3230\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3243\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3256\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3272\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3283\u9875","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3305\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.6min\u003cbr\u003e\u300a\u5927\u660e\u738b\u671d1566\uff08\u4e0a\uff09\u300b\u81f3315\u9875","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[0],"ygap":5,"z":{"dtype":"f8","bdata":"eA12r11O5T\u002fMWAZooR3kP3GegEHNeeg\u002fpUV62Stc5D\u002f7uDdXMfzlP\u002fZdze8BnuM\u002fULX2\u002f+SZ5D+lRXrZK1zkP593OKaaDOk\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#FFF9C4"],[0.6666666666666666,"#FFF176"],[1.0,"#FBC02D"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u795e\u5947\u6821\u8f66\uff1a\u8ddf\u8e2a\u6606\u866b\u300b\u81f338\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 1.6min\u003cbr\u003e\u300a\u795e\u5947\u6821\u8f66\uff1a\u8ddf\u8e2a\u6606\u866b\u300b\u81f367\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5c0f\u5df4\u638c\u7ae5\u8bdd1\u300b\u81f372\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u5c0f\u5df4\u638c\u7ae5\u8bdd1\u300b\u81f375\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.7min\u003cbr\u003e\u300a\u795e\u5947\u6821\u8f66\uff1a\u6012\u6d77\u8d4f\u9cb8\u300b\u81f350\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 1.7min\u003cbr\u003e\u300a\u795e\u5947\u6821\u8f66\uff1a\u6012\u6d77\u8d4f\u9cb8\u300b\u81f369\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u5c0f\u5df4\u638c\u7ae5\u8bdd1\u300b\u81f3136\u9875","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.7min\u003cbr\u003e\u300a\u5c0f\u5df4\u638c\u7ae5\u8bdd1\u300b\u81f3136\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u5c0f\u732a\u7a00\u91cc\u547c\u565c\u300b\u81f35\u9875","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[1],"ygap":5,"z":{"dtype":"f8","bdata":"+7g3VzH85T\u002fqYFcnAaLwP8xYBmihHeQ\u002fRsqu1kni5z9gZdHC+prpP3eTON3yKPE\u002fiJq22GUQ5z94F47okPfpP52X7xivruc\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"hoverinfo":"skip","mode":"text","showlegend":false,"text":["\ud83d\udc24","\ud83d\udc24","\ud83d\udc24"],"textfont":{"size":18},"x":[1,5,7],"y":[1,1,1],"type":"scatter"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#CDEB8B"],[0.6666666666666666,"#92D050"],[1.0,"#385723"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 2.2min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f350\u9875\u003cbr\u003e\u300c\u662f\u5426\u4e00\u4e2a\u4eba\u4e0d\u662f\u5065\u5168\u7684\u8eab\u4f53\u5c31\u8be5\u88ab\u629b\u5f03\u548c\u653e\u5f03\uff1fNO\uff0c\u62d2\u003cbr\u003e\u7edd\u7eaf\u7eaf\u6cd5\u897f\u65af\u3002\u4f46\u662f\u5982\u679c\u5728\u751f\u547d\u4e4b\u521d\u8fd8\u80fd\u9009\u62e9\u7684\u8bdd\uff0c\u786e\u5b9e\u003cbr\u003e\u672a\u6765\u9762\u5bf9\u7684\u95ee\u9898\u5f88\u5927\uff0c\u6211\u89c9\u5f97\u5979\u002f\u4ed6\u4e5f\u8bb8\u6765\u53d7\u4e00\u906d\u7684\u82e6\u610f\u003cbr\u003e\u4e49\u4e5f\u4e0d\u5927\u3002\u300d\u003cbr\u003e","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f370\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f390\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u4e00\u65e5\u4e09\u79cb\u300b\u81f35\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.7min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f3180\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.7min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f3180\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 1.2min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f3240\u9875\u003cbr\u003e\u300c\u8fd9\u672c\u4e66\u5f00\u5934\u7565\u6709\u70b9\u6c89\u91cd\u5427\uff0c\u6d89\u53ca\u5230\u751f\u547d\uff0c\u6d89\u53ca\u5230\u4eba\u6027\uff0c\u6d89\u003cbr\u003e\u53ca\u5230\u4eba\u751f\u9009\u62e9\uff0c\u793e\u4f1a\u6dd8\u6c70\uff0c\u4eba\u7c7b\u8fdb\u5316\u3002\u5176\u5b9e\u5f88\u591a\u4e8b\u60c5\u6ca1\u6709\u003cbr\u003e\u7edd\u5bf9\u7684\u5bf9\u4e0e\u9519\uff0c\u53ea\u662f\u770b\u4e2a\u4eba\u7684\u7acb\u573a\u548c\u4ef7\u503c\u5224\u65ad\u5427\u3002\u6709\u53e5\u8bdd\u003cbr\u003e\u8bf4\u7684\u633a\u5bf9\u7684\uff0c\u4f60\u6c38\u8fdc\u4e0d\u53ef\u80fd\u771f\u6b63\u4e86\u89e3\u4e00\u4e2a\u4eba\uff0c\u9664\u975e\u4f60\u7a7f\u4e0a\u003cbr\u003e\u4ed6\u7684\u978b\u5b50\u8d70\u6765\u8d70\u53bb\uff0c\u7ad9\u5728\u4ed6\u7684\u89d2\u5ea6\u601d\u8003\u95ee\u9898\uff08Walk\u003cbr\u003ea mile in someone&#39;s s\u003cbr\u003ehoes\uff09\u3002\u5f53\u7136\uff0c\u5373\u4fbf\u662f\u8fd9\u6837\uff0c\u4e5f\u4e0d\u53ef\u80fd\u771f\u6b63\u61c2\u522b\u4eba\u7684\u003cbr\u003e\u751f\u6d3b\uff0c\u56e0\u4e3a\u6211\u4eec\u53ea\u662f\u611f\u77e5\u7684\u5c40\u90e8\u548c\u5f53\u4e0b\uff0c\u4f46\u662f\u522b\u4eba\u786e\u5b9e\u4e00\u003cbr\u003e\u76f4\u4fb5\u6ce1\u5728\u5176\u4e2d\u3002\u9762\u5bf9\u751f\u547d\u7684\u751f\u4e0e\u6b7b\u7684\u6289\u62e9\uff0c\u7edd\u4e0d\u662f\u4e00\u4ef6\u8f7b\u003cbr\u003e\u677e\u7684\u4e8b\u60c5\uff0c\u4f46\u662f\u4e0d\u7ba1\u600e\u6837\uff0c\u6211\u4eec\u8981\u77e5\u9053\uff0c\u751f\u547d\u4e2d\u80af\u5b9a\u4f1a\u9047\u003cbr\u003e\u5230\u5f88\u591a\u5f88\u591a\u7684\u56f0\u96be\uff0c\u6c38\u8fdc\u4e0d\u8981\u5931\u53bb\u9762\u5bf9\u56f0\u96be\uff0c\u6e21\u8fc7\u56f0\u96be\u7684\u003cbr\u003e\u52c7\u6c14\u3002\u300d\u003cbr\u003e","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u4e00\u65e5\u4e09\u79cb\u300b\u81f35\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u4e00\u65e5\u4e09\u79cb\u300b\u81f35\u9875","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[2],"ygap":5,"z":{"dtype":"f8","bdata":"+2BFXA+68j9cbzlC0tbkP25ops\u002fWGuM\u002fULX2\u002f+SZ5D\u002f4DBOKijzpP\u002fgME4qKPOk\u002fTqNVkunR7j8dJ8z44FzjPz9IbUnxeeE\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"hoverinfo":"skip","mode":"text","showlegend":false,"text":["\ud83c\udf8b"],"textfont":{"size":18},"x":[6],"y":[2],"type":"scatter"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#B2EBF2"],[0.6666666666666666,"#4DD0E1"],[1.0,"#00838F"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 38.8min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0a\uff09\u300b\u81f3135\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 5.6min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0a\uff09\u300b\u81f3331\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.9min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0a\uff09\u300b\u81f3350\u9875","\ud83d\udcc5 2026-12-14\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 1.1min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0a\uff09\u300b\u81f3440\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 99.0min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0a\uff09\u300b\u81f3450\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 4.6min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0a\uff09\u300b\u81f3545\u9875\u003cbr\u003e\u300c\u9752\u5e74\u610f\u6c14\uff1b\u9ec4\u5dde\u843d\uff1b\u590d\u8d77\uff1b\u6c42\u53bb\u3002\u300d\u003cbr\u003e","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0b\uff09\u300b\u81f330\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.6min\u003cbr\u003e\u300a\u82cf\u4e1c\u5761\u65b0\u4f20\uff08\u4e0b\uff09\u300b\u81f350\u9875","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[3],"ygap":5,"z":{"dtype":"f8","bdata":"S8GKMhT9BEBWNp2iGW35P3Pxt9vMKOw\u002fAAAAAAAAAADT+rrFdz3tPxePb9u3PAlAZY5CEEPq9z\u002fpf9JggnrnP593OKaaDOk\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"hoverinfo":"skip","mode":"text","showlegend":false,"text":["\ud83c\udfd4\ufe0f"],"textfont":{"size":18},"x":[6],"y":[3],"type":"scatter"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#BBDEFB"],[0.6666666666666666,"#42A5F5"],[1.0,"#1565C0"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3160\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3190\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3230\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3285\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3330\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3360\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3410\u9875","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5e73\u51e1\u7684\u4e16\u754c\u300b\u81f3450\u9875","\ud83d\udcc5 2026-12-19\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[4],"ygap":5,"z":{"dtype":"f8","bdata":"iJq22GUQ5z80p9nJ2KPmP3gNdq9dTuU\u002fNKfZydij5j94DXavXU7lP4iatthlEOc\u002fpUV62Stc5D9Qtfb\u002f5JnkPwAAAAAAAAAAAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#FFCDD2"],[0.6666666666666666,"#E57373"],[1.0,"#B71C1C"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f349\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f365\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f385\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3105\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3135\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 1.1min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3165\u9875\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3173\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.6min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3199\u9875","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3220\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u4e00\u5730\u9e21\u6bdb\u300b\u81f3243\u9875","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[5],"ygap":5,"z":{"dtype":"f8","bdata":"\u002fYQn0vgS5T\u002fPGhD1nmzmP+p66GT1wuU\u002fXG85QtLW5D\u002fpf9JggnrnP2JJjnGzY+0\u002fzAc65Czc6D+ImrbYZRDnP\u002fu4N1cx\u002fOU\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#FFE0B2"],[0.6666666666666666,"#FFB74D"],[1.0,"#E65100"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.5min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3118\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3135\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3142\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3160\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3175\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3186\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3194\u9875","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3200\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u5207\u5c14\u8bfa\u8d1d\u5229\u7684\u60b2\u9e23\u300b\u81f3206\u9875","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[6],"ygap":5,"z":{"dtype":"f8","bdata":"Rsqu1kni5z+lRXrZK1zkP25ops\u002fWGuM\u002fQSi21tzX4j8dJ8z44FzjP\u002f2EJ9L4EuU\u002f9l3N7wGe4z9uaKbP1hrjP0Eottbc1+I\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#E1BEE7"],[0.6666666666666666,"#BA68C8"],[1.0,"#6A1B9A"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3117\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.3min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3120\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3128\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3135\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3177\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3200\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 1.0min\u003cbr\u003e\u300a\u56db\u5ddd\u7b80\u53f2\u300b\u81f3364\u9875\u003cbr\u003e\u300c\u4e86\u89e3\u4e86\u89e3\u56db\u5ddd\u81ea\u5df1\u7684\u5386\u53f2\uff0c\u7406\u89e3\u81ea\u5df1\u7684\u6587\u5316\u6765\u6e90\u300d\u003cbr\u003e","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u4e94\u4e07\u5e74\u4e2d\u56fd\u7b80\u53f2\uff08\u4e0a\u518c\uff09\u300b\u81f310\u9875","\u003cb\u003e2026-12-19\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 2.9min\u003cbr\u003e\u300a\u65e5\u672c\u4e16\u76f8\uff1a\u4e3a\u4e86\u751f\u547d\u95ea\u8000\u4e4b\u65e5\u300b\u81f3240\u9875\u003cbr\u003e\u300c\u751f\u547d\u7684\u7f3a\u9677\u6b63\u662f\u4eba\u7c7b\u8fdb\u5316\u8fdb\u6b65\u7684\u8868\u73b0\u300d\u003cbr\u003e","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[7],"ygap":5,"z":{"dtype":"f8","bdata":"HSfM+OBc4z+lRXrZK1zkP25ops\u002fWGuM\u002fQSi21tzX4j\u002fOvDgn7JPiPwPCCY39TuI\u002fYoD9aQ\u002fw7D80p9nJ2KPmP1I+qlkajfQ\u002fAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"hoverinfo":"skip","mode":"text","showlegend":false,"text":["\ud83e\udd81","\ud83e\udd81"],"textfont":{"size":18},"x":[6,8],"y":[7,7],"type":"scatter"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#D9CEB2"],[0.6666666666666666,"#9C8E6E"],[1.0,"#5D4A3A"]],"hoverinfo":"text","showscale":false,"text":[["\u003cb\u003e2026-12-11\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.2min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3204\u9875","\u003cb\u003e2026-12-12\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3231\u9875","\u003cb\u003e2026-12-13\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3232\u9875","\u003cb\u003e2026-12-14\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3254\u9875","\u003cb\u003e2026-12-15\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3267\u9875","\u003cb\u003e2026-12-16\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3278\u9875","\u003cb\u003e2026-12-17\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.4min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3287\u9875","\u003cb\u003e2026-12-18\u003c\u002fb\u003e\u003cbr\u003e\u23f1\ufe0f \u65f6\u957f: 0.1min\u003cbr\u003e\u300a\u975e\u5bf9\u79f0\u98ce\u9669\u300b\u81f3288\u9875","\ud83d\udcc5 2026-12-19\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[8],"ygap":5,"z":{"dtype":"f8","bdata":"bmimz9Ya4z8DwgmN\u002fU7iPwPCCY39TuI\u002f7BUNggkJ4j8DwgmN\u002fU7iP868OCfsk+I\u002fXk+Cz7005j8PjUApCMLhPwAAAAAAAAAAAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"colorscale":[[0.0,"#F8F9FA"],[0.3333333333333333,"#FEF9E7"],[0.6666666666666666,"#F7DC6F"],[1.0,"#7D6608"]],"hoverinfo":"text","showscale":false,"text":[["\ud83d\udcc5 2026-12-11\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-12\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-13\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-14\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-15\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-16\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-17\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-18\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-19\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f","\ud83d\udcc5 2026-12-20\u003cbr\u003e\u2615 \u4eca\u65e5\u4f11\u606f"]],"x":[0,1,2,3,4,5,6,7,8,9],"xgap":5,"y":[9],"ygap":5,"z":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","shape":"1, 10"},"zmax":4,"zmin":0,"type":"heatmap"},{"hoverinfo":"skip","mode":"text","showlegend":false,"text":["\u2716","\u2716","\u2716","\u2716","\u2716","\u2716","\u2716","\u2716","\u2716"],"textfont":{"color":"rgba(150, 150, 150, 0.5)","size":22},"x":[3,0,1,2,3,4,5,6,7],"y":[3,9,9,9,9,9,9,9,9],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"margin":{"l":35,"r":10,"t":28,"b":5},"xaxis":{"title":{"font":{"size":12,"color":"#8b4513"},"text":"12\u00b7\u4e2d","standoff":4},"tickmode":"array","tickvals":[0,1,2,3,4,5,6,7,8,9],"ticktext":["11","12","13","14","15","16","17","18","19","20"],"side":"top","showgrid":false,"fixedrange":true},"yaxis":{"tickfont":{"size":20},"tickmode":"array","tickvals":[0,1,2,3,4,5,6,7,8,9],"ticktext":["\ud83c\udf32","\ud83d\udc24","\ud83c\udf8b","\ud83c\udfd4\ufe0f","\ud83c\udf0a","\ud83d\udc26\u200d\ud83d\udd25","\ud83d\udcb0","\ud83e\udd81","\ud83e\udea8","\ud83c\udf12"],"range":[9.5,-0.5],"autorange":false,"showgrid":false,"fixedrange":true},"height":485,"autosize":true,"plot_bgcolor":"rgba(255,255,255,0)","paper_bgcolor":"rgba(255,255,255,0)","dragmode":false,"shapes":[{"fillcolor":"rgba(218, 165, 32, 0.05)","line":{"color":"GoldenRod","width":6},"type":"rect","x0":-0.44,"x1":0.44,"y0":1.56,"y1":2.44},{"line":{"color":"Gold","width":3},"type":"rect","x0":-0.42,"x1":0.42,"y0":1.58,"y1":2.42},{"line":{"color":"white","width":1.5},"type":"rect","x0":-0.41,"x1":0.41,"y0":1.59,"y1":2.41},{"fillcolor":"rgba(218, 165, 32, 0.05)","line":{"color":"GoldenRod","width":6},"type":"rect","x0":5.56,"x1":6.44,"y0":1.56,"y1":2.44},{"line":{"color":"Gold","width":3},"type":"rect","x0":5.58,"x1":6.42,"y0":1.58,"y1":2.42},{"line":{"color":"white","width":1.5},"type":"rect","x0":5.59,"x1":6.41,"y0":1.59,"y1":2.41},{"fillcolor":"rgba(218, 165, 32, 0.05)","line":{"color":"GoldenRod","width":6},"type":"rect","x0":5.56,"x1":6.44,"y0":2.56,"y1":3.44},{"line":{"color":"Gold","width":3},"type":"rect","x0":5.58,"x1":6.42,"y0":2.58,"y1":3.42},{"line":{"color":"white","width":1.5},"type":"rect","x0":5.59,"x1":6.41,"y0":2.59,"y1":3.41},{"fillcolor":"rgba(218, 165, 32, 0.05)","line":{"color":"GoldenRod","width":6},"type":"rect","x0":5.56,"x1":6.44,"y0":6.56,"y1":7.44},{"line":{"color":"Gold","width":3},"type":"rect","x0":5.58,"x1":6.42,"y0":6.58,"y1":7.42},{"line":{"color":"white","width":1.5},"type":"rect","x0":5.59,"x1":6.41,"y0":6.59,"y1":7.41},{"fillcolor":"rgba(218, 165, 32, 0.05)","line":{"color":"GoldenRod","width":6},"type":"rect","x0":7.56,"x1":8.44,"y0":6.56,"y1":7.44},{"line":{"color":"Gold","width":3},"type":"rect","x0":7.58,"x1":8.42,"y0":6.58,"y1":7.42},{"line":{"color":"white","width":1.5},"type":"rect","x0":7.59,"x1":8.41,"y0":6.59,"y1":7.41}]},                        {"responsive": true, "scrollZoom": false, "displayModeBar": false, "displaylogo": false}                    )                };            </script>        </div>
-    </a>
-    
+<div class="progress-container" onclick="location.href='reading_report.html'" title="点击边框查看完整热力图">
+    <div class="hm-xun-title">12·中</div><div class="hm-row hm-header-row"><div class="hm-emoji"></div><div class="hm-grid"><div class="hm-date-num">11</div><div class="hm-date-num">12</div><div class="hm-date-num">13</div><div class="hm-date-num">14</div><div class="hm-date-num">15</div><div class="hm-date-num">16</div><div class="hm-date-num">17</div><div class="hm-date-num">18</div><div class="hm-date-num">19</div><div class="hm-date-num">20</div></div></div><div class="hm-row"><div class="hm-emoji">🌲</div><div class="hm-grid"><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(0);" title="2026-12-11"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(1);" title="2026-12-12"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(2);" title="2026-12-13"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(3);" title="2026-12-14"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(4);" title="2026-12-15"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(5);" title="2026-12-16"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(6);" title="2026-12-17"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(7);" title="2026-12-18"></div><div class="hm-cell" style="background:#A7D3A6;" onclick="event.stopPropagation(); showNote(8);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(9);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🐤</div><div class="hm-grid"><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(10);" title="2026-12-11"></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(11);" title="2026-12-12"><span class="hm-finish-emoji">🐤</span></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(12);" title="2026-12-13"></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(13);" title="2026-12-14"></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(14);" title="2026-12-15"></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(15);" title="2026-12-16"><span class="hm-finish-emoji">🐤</span></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(16);" title="2026-12-17"></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(17);" title="2026-12-18"><span class="hm-finish-emoji">🐤</span></div><div class="hm-cell" style="background:#FFF9C4;" onclick="event.stopPropagation(); showNote(18);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(19);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🎋</div><div class="hm-grid"><div class="hm-cell hm-note-frame" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(20);" title="2026-12-11"></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(21);" title="2026-12-12"></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(22);" title="2026-12-13"></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(23);" title="2026-12-14"></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(24);" title="2026-12-15"></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(25);" title="2026-12-16"></div><div class="hm-cell hm-note-frame" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(26);" title="2026-12-17"><span class="hm-finish-emoji">🎋</span></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(27);" title="2026-12-18"></div><div class="hm-cell" style="background:#CDEB8B;" onclick="event.stopPropagation(); showNote(28);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(29);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🏔️</div><div class="hm-grid"><div class="hm-cell" style="background:#4DD0E1;" onclick="event.stopPropagation(); showNote(30);" title="2026-12-11"></div><div class="hm-cell" style="background:#4DD0E1;" onclick="event.stopPropagation(); showNote(31);" title="2026-12-12"></div><div class="hm-cell" style="background:#B2EBF2;" onclick="event.stopPropagation(); showNote(32);" title="2026-12-13"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(33);" title="2026-12-14"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#B2EBF2;" onclick="event.stopPropagation(); showNote(34);" title="2026-12-15"></div><div class="hm-cell" style="background:#00838F;" onclick="event.stopPropagation(); showNote(35);" title="2026-12-16"></div><div class="hm-cell hm-note-frame" style="background:#4DD0E1;" onclick="event.stopPropagation(); showNote(36);" title="2026-12-17"><span class="hm-finish-emoji">🏔️</span></div><div class="hm-cell" style="background:#B2EBF2;" onclick="event.stopPropagation(); showNote(37);" title="2026-12-18"></div><div class="hm-cell" style="background:#B2EBF2;" onclick="event.stopPropagation(); showNote(38);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(39);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🌊</div><div class="hm-grid"><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(40);" title="2026-12-11"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(41);" title="2026-12-12"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(42);" title="2026-12-13"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(43);" title="2026-12-14"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(44);" title="2026-12-15"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(45);" title="2026-12-16"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(46);" title="2026-12-17"></div><div class="hm-cell" style="background:#BBDEFB;" onclick="event.stopPropagation(); showNote(47);" title="2026-12-18"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(48);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(49);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🐦‍🔥</div><div class="hm-grid"><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(50);" title="2026-12-11"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(51);" title="2026-12-12"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(52);" title="2026-12-13"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(53);" title="2026-12-14"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(54);" title="2026-12-15"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(55);" title="2026-12-16"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(56);" title="2026-12-17"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(57);" title="2026-12-18"></div><div class="hm-cell" style="background:#FFCDD2;" onclick="event.stopPropagation(); showNote(58);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(59);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">💰</div><div class="hm-grid"><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(60);" title="2026-12-11"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(61);" title="2026-12-12"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(62);" title="2026-12-13"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(63);" title="2026-12-14"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(64);" title="2026-12-15"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(65);" title="2026-12-16"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(66);" title="2026-12-17"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(67);" title="2026-12-18"></div><div class="hm-cell" style="background:#FFE0B2;" onclick="event.stopPropagation(); showNote(68);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(69);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🦁</div><div class="hm-grid"><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(70);" title="2026-12-11"></div><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(71);" title="2026-12-12"></div><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(72);" title="2026-12-13"></div><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(73);" title="2026-12-14"></div><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(74);" title="2026-12-15"></div><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(75);" title="2026-12-16"></div><div class="hm-cell hm-note-frame" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(76);" title="2026-12-17"><span class="hm-finish-emoji">🦁</span></div><div class="hm-cell" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(77);" title="2026-12-18"></div><div class="hm-cell hm-note-frame" style="background:#E1BEE7;" onclick="event.stopPropagation(); showNote(78);" title="2026-12-19"><span class="hm-finish-emoji">🦁</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(79);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🪨</div><div class="hm-grid"><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(80);" title="2026-12-11"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(81);" title="2026-12-12"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(82);" title="2026-12-13"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(83);" title="2026-12-14"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(84);" title="2026-12-15"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(85);" title="2026-12-16"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(86);" title="2026-12-17"></div><div class="hm-cell" style="background:#D9CEB2;" onclick="event.stopPropagation(); showNote(87);" title="2026-12-18"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(88);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(89);" title="2026-12-20"></div></div></div><div class="hm-row"><div class="hm-emoji">🌒</div><div class="hm-grid"><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(90);" title="2026-12-11"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(91);" title="2026-12-12"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(92);" title="2026-12-13"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(93);" title="2026-12-14"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(94);" title="2026-12-15"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(95);" title="2026-12-16"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(96);" title="2026-12-17"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(97);" title="2026-12-18"><span class="hm-cross">×</span></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(98);" title="2026-12-19"></div><div class="hm-cell" style="background:#F8F9FA;" onclick="event.stopPropagation(); showNote(99);" title="2026-12-20"></div></div></div><script>window.HM_NOTES = ["<b>🌲 2026-12-11<\/b><br>⏱️ 时长: 0.3 min<br>《大明王朝1566（上）》至188页", "<b>🌲 2026-12-12<\/b><br>⏱️ 时长: 0.2 min<br>《大明王朝1566（上）》至206页", "<b>🌲 2026-12-13<\/b><br>⏱️ 时长: 0.6 min<br>《大明王朝1566（上）》至230页", "<b>🌲 2026-12-14<\/b><br>⏱️ 时长: 0.3 min<br>《大明王朝1566（上）》至243页", "<b>🌲 2026-12-15<\/b><br>⏱️ 时长: 0.4 min<br>《大明王朝1566（上）》至256页", "<b>🌲 2026-12-16<\/b><br>⏱️ 时长: 0.2 min<br>《大明王朝1566（上）》至272页", "<b>🌲 2026-12-17<\/b><br>⏱️ 时长: 0.3 min<br>《大明王朝1566（上）》至283页", "<b>🌲 2026-12-18<\/b><br>⏱️ 时长: 0.3 min<br>《大明王朝1566（上）》至305页", "<b>🌲 2026-12-19<\/b><br>⏱️ 时长: 0.6 min<br>《大明王朝1566（上）》至315页", "<b>🌲 2026-12-20<\/b><br>☕ 今日休息", "<b>🐤 2026-12-11<\/b><br>⏱️ 时长: 0.4 min<br>《神奇校车：跟踪昆虫》至38页", "<b>🐤 2026-12-12<\/b><br>⏱️ 时长: 1.6 min<br>《神奇校车：跟踪昆虫》至67页", "<b>🐤 2026-12-13<\/b><br>⏱️ 时长: 0.2 min<br>《小巴掌童话1》至72页", "<b>🐤 2026-12-14<\/b><br>⏱️ 时长: 0.5 min<br>《小巴掌童话1》至75页", "<b>🐤 2026-12-15<\/b><br>⏱️ 时长: 0.7 min<br>《神奇校车：怒海赏鲸》至50页", "<b>🐤 2026-12-16<\/b><br>⏱️ 时长: 1.7 min<br>《神奇校车：怒海赏鲸》至69页", "<b>🐤 2026-12-17<\/b><br>⏱️ 时长: 0.5 min<br>《小巴掌童话1》至136页", "<b>🐤 2026-12-18<\/b><br>⏱️ 时长: 0.7 min<br>《小巴掌童话1》至136页", "<b>🐤 2026-12-19<\/b><br>⏱️ 时长: 0.5 min<br>《小猪稀里呼噜》至5页", "<b>🐤 2026-12-20<\/b><br>☕ 今日休息", "<b>🎋 2026-12-11<\/b><br>⏱️ 时长: 2.2 min<br>《日本世相：为了生命闪耀之日》至50页<br>「是否一个人不是健全的身体就该被抛弃和放弃？NO，拒绝纯纯法西斯。但是如果在生命之初还能选择的话，确实未来面对的问题很大，我觉得她/他也许来受一遭的苦意义也不大。」", "<b>🎋 2026-12-12<\/b><br>⏱️ 时长: 0.3 min<br>《日本世相：为了生命闪耀之日》至70页", "<b>🎋 2026-12-13<\/b><br>⏱️ 时长: 0.2 min<br>《日本世相：为了生命闪耀之日》至90页", "<b>🎋 2026-12-14<\/b><br>⏱️ 时长: 0.3 min<br>《一日三秋》至5页", "<b>🎋 2026-12-15<\/b><br>⏱️ 时长: 0.7 min<br>《日本世相：为了生命闪耀之日》至180页", "<b>🎋 2026-12-16<\/b><br>⏱️ 时长: 0.7 min<br>《日本世相：为了生命闪耀之日》至180页", "<b>🎋 2026-12-17<\/b><br>⏱️ 时长: 1.2 min<br>《日本世相：为了生命闪耀之日》至240页<br>「这本书开头略有点沉重吧，涉及到生命，涉及到人性，涉及到人生选择，社会淘汰，人类进化。其实很多事情没有绝对的对与错，只是看个人的立场和价值判断吧。有句话说的挺对的，你永远不可能真正了解一个人，除非你穿上他的鞋子走来走去，站在他的角度思考问题（Walk a mile in someone&#39;s shoes）。当然，即便是这样，也不可能真正懂别人的生活，因为我们只是感知的局部和当下，但是别人确实一直侵泡在其中。面对生命的生与死的抉择，绝不是一件轻松的事情，但是不管怎样，我们要知道，生命中肯定会遇到很多很多的困难，永远不要失去面对困难，渡过困难的勇气。」", "<b>🎋 2026-12-18<\/b><br>⏱️ 时长: 0.2 min<br>《一日三秋》至5页", "<b>🎋 2026-12-19<\/b><br>⏱️ 时长: 0.1 min<br>《一日三秋》至5页", "<b>🎋 2026-12-20<\/b><br>☕ 今日休息", "<b>🏔️ 2026-12-11<\/b><br>⏱️ 时长: 38.8 min<br>《苏东坡新传（上）》至135页", "<b>🏔️ 2026-12-12<\/b><br>⏱️ 时长: 5.6 min<br>《苏东坡新传（上）》至331页", "<b>🏔️ 2026-12-13<\/b><br>⏱️ 时长: 0.9 min<br>《苏东坡新传（上）》至350页", "<b>🏔️ 2026-12-14<\/b><br>☕ 今日休息", "<b>🏔️ 2026-12-15<\/b><br>⏱️ 时长: 1.1 min<br>《苏东坡新传（上）》至440页", "<b>🏔️ 2026-12-16<\/b><br>⏱️ 时长: 99.0 min<br>《苏东坡新传（上）》至450页", "<b>🏔️ 2026-12-17<\/b><br>⏱️ 时长: 4.6 min<br>《苏东坡新传（上）》至545页<br>「青年意气；黄州落；复起；求去。」", "<b>🏔️ 2026-12-18<\/b><br>⏱️ 时长: 0.5 min<br>《苏东坡新传（下）》至30页", "<b>🏔️ 2026-12-19<\/b><br>⏱️ 时长: 0.6 min<br>《苏东坡新传（下）》至50页", "<b>🏔️ 2026-12-20<\/b><br>☕ 今日休息", "<b>🌊 2026-12-11<\/b><br>⏱️ 时长: 0.5 min<br>《平凡的世界》至160页", "<b>🌊 2026-12-12<\/b><br>⏱️ 时长: 0.4 min<br>《平凡的世界》至190页", "<b>🌊 2026-12-13<\/b><br>⏱️ 时长: 0.3 min<br>《平凡的世界》至230页", "<b>🌊 2026-12-14<\/b><br>⏱️ 时长: 0.4 min<br>《平凡的世界》至285页", "<b>🌊 2026-12-15<\/b><br>⏱️ 时长: 0.3 min<br>《平凡的世界》至330页", "<b>🌊 2026-12-16<\/b><br>⏱️ 时长: 0.5 min<br>《平凡的世界》至360页", "<b>🌊 2026-12-17<\/b><br>⏱️ 时长: 0.3 min<br>《平凡的世界》至410页", "<b>🌊 2026-12-18<\/b><br>⏱️ 时长: 0.3 min<br>《平凡的世界》至450页", "<b>🌊 2026-12-19<\/b><br>☕ 今日休息", "<b>🌊 2026-12-20<\/b><br>☕ 今日休息", "<b>🐦‍🔥 2026-12-11<\/b><br>⏱️ 时长: 0.3 min<br>《一地鸡毛》至49页", "<b>🐦‍🔥 2026-12-12<\/b><br>⏱️ 时长: 0.4 min<br>《一地鸡毛》至65页", "<b>🐦‍🔥 2026-12-13<\/b><br>⏱️ 时长: 0.4 min<br>《一地鸡毛》至85页", "<b>🐦‍🔥 2026-12-14<\/b><br>⏱️ 时长: 0.3 min<br>《一地鸡毛》至105页", "<b>🐦‍🔥 2026-12-15<\/b><br>⏱️ 时长: 0.5 min<br>《一地鸡毛》至135页", "<b>🐦‍🔥 2026-12-16<\/b><br>⏱️ 时长: 1.1 min<br>《一地鸡毛》至165页<br>《一地鸡毛》至173页", "<b>🐦‍🔥 2026-12-17<\/b><br>⏱️ 时长: 0.6 min<br>《一地鸡毛》至199页", "<b>🐦‍🔥 2026-12-18<\/b><br>⏱️ 时长: 0.5 min<br>《一地鸡毛》至220页", "<b>🐦‍🔥 2026-12-19<\/b><br>⏱️ 时长: 0.4 min<br>《一地鸡毛》至243页", "<b>🐦‍🔥 2026-12-20<\/b><br>☕ 今日休息", "<b>💰 2026-12-11<\/b><br>⏱️ 时长: 0.5 min<br>《切尔诺贝利的悲鸣》至118页", "<b>💰 2026-12-12<\/b><br>⏱️ 时长: 0.3 min<br>《切尔诺贝利的悲鸣》至135页", "<b>💰 2026-12-13<\/b><br>⏱️ 时长: 0.2 min<br>《切尔诺贝利的悲鸣》至142页", "<b>💰 2026-12-14<\/b><br>⏱️ 时长: 0.2 min<br>《切尔诺贝利的悲鸣》至160页", "<b>💰 2026-12-15<\/b><br>⏱️ 时长: 0.2 min<br>《切尔诺贝利的悲鸣》至175页", "<b>💰 2026-12-16<\/b><br>⏱️ 时长: 0.3 min<br>《切尔诺贝利的悲鸣》至186页", "<b>💰 2026-12-17<\/b><br>⏱️ 时长: 0.2 min<br>《切尔诺贝利的悲鸣》至194页", "<b>💰 2026-12-18<\/b><br>⏱️ 时长: 0.2 min<br>《切尔诺贝利的悲鸣》至200页", "<b>💰 2026-12-19<\/b><br>⏱️ 时长: 0.2 min<br>《切尔诺贝利的悲鸣》至206页", "<b>💰 2026-12-20<\/b><br>☕ 今日休息", "<b>🦁 2026-12-11<\/b><br>⏱️ 时长: 0.2 min<br>《四川简史》至117页", "<b>🦁 2026-12-12<\/b><br>⏱️ 时长: 0.3 min<br>《四川简史》至120页", "<b>🦁 2026-12-13<\/b><br>⏱️ 时长: 0.2 min<br>《四川简史》至128页", "<b>🦁 2026-12-14<\/b><br>⏱️ 时长: 0.2 min<br>《四川简史》至135页", "<b>🦁 2026-12-15<\/b><br>⏱️ 时长: 0.1 min<br>《四川简史》至177页", "<b>🦁 2026-12-16<\/b><br>⏱️ 时长: 0.1 min<br>《四川简史》至200页", "<b>🦁 2026-12-17<\/b><br>⏱️ 时长: 1.0 min<br>《四川简史》至364页<br>「了解了解四川自己的历史，理解自己的文化来源」", "<b>🦁 2026-12-18<\/b><br>⏱️ 时长: 0.4 min<br>《五万年中国简史（上册）》至10页", "<b>🦁 2026-12-19<\/b><br>⏱️ 时长: 2.9 min<br>《日本世相：为了生命闪耀之日》至240页<br>「生命的缺陷正是人类进化进步的表现」", "<b>🦁 2026-12-20<\/b><br>☕ 今日休息", "<b>🪨 2026-12-11<\/b><br>⏱️ 时长: 0.2 min<br>《非对称风险》至204页", "<b>🪨 2026-12-12<\/b><br>⏱️ 时长: 0.1 min<br>《非对称风险》至231页", "<b>🪨 2026-12-13<\/b><br>⏱️ 时长: 0.1 min<br>《非对称风险》至232页", "<b>🪨 2026-12-14<\/b><br>⏱️ 时长: 0.1 min<br>《非对称风险》至254页", "<b>🪨 2026-12-15<\/b><br>⏱️ 时长: 0.1 min<br>《非对称风险》至267页", "<b>🪨 2026-12-16<\/b><br>⏱️ 时长: 0.1 min<br>《非对称风险》至278页", "<b>🪨 2026-12-17<\/b><br>⏱️ 时长: 0.4 min<br>《非对称风险》至287页", "<b>🪨 2026-12-18<\/b><br>⏱️ 时长: 0.1 min<br>《非对称风险》至288页", "<b>🪨 2026-12-19<\/b><br>☕ 今日休息", "<b>🪨 2026-12-20<\/b><br>☕ 今日休息", "<b>🌒 2026-12-11<\/b><br>☕ 今日休息", "<b>🌒 2026-12-12<\/b><br>☕ 今日休息", "<b>🌒 2026-12-13<\/b><br>☕ 今日休息", "<b>🌒 2026-12-14<\/b><br>☕ 今日休息", "<b>🌒 2026-12-15<\/b><br>☕ 今日休息", "<b>🌒 2026-12-16<\/b><br>☕ 今日休息", "<b>🌒 2026-12-17<\/b><br>☕ 今日休息", "<b>🌒 2026-12-18<\/b><br>☕ 今日休息", "<b>🌒 2026-12-19<\/b><br>☕ 今日休息", "<b>🌒 2026-12-20<\/b><br>☕ 今日休息"];</script>
 </div>
 
- 
+<div id="note-modal" onclick="this.style.display='none'">
+    <div id="note-box" onclick="event.stopPropagation()"></div>
+</div>
+
+<script>
+function showNote(idx) {
+    document.getElementById('note-box').innerHTML = (window.HM_NOTES && window.HM_NOTES[idx]) || '';
+    document.getElementById('note-modal').style.display = 'flex';
+}
+</script>
+
 <div class="reading-section">
-    
-  <a href="achieve_all.html" class="link-card card-3">
-    📖一本<br>一本📚
-  </a>
-  <!-- <a href="geo_heat_map.html" class="link-card card-3">
-    <h2 style="margin:0; font-size: 1.0em;">🗺️在哪儿<br>读书</h2>
-  </a>
-  -->
-  <a href="achievements.html" class="link-card card-2">
-    🐣菜鸡🐦‍🔥<br>涅槃记
-  </a>
-  <a href="achieve_griff.html" class="link-card card-2">
-    🐣菜鸡🦁<br>幻兽园
-  </a>
-  <a  href="achieve_qimiao.html" class="link-card card-2">
-    🐥菜鸡🧐<br>奇妙行
-  </a>
-  <a  href="achieve_star.html" class="link-card card-2">
-    🦚菜鸡⭐<br>太空游
-  </a>
-  <a  href="achieve_west.html" class="link-card card-2">
-    🐵菜鸡🐷<br>西游记
-  </a>
- <!--<a  href="achieve_dongpo.html" class="link-card card-3">
-    <h2 style="margin:0; font-size: 1.0em;">🥩舅舅🍵<br>东坡</h2>
-  </a>
-  <a  href="achieve_west.html" class="link-card card-2">
-    <h2 style="margin:0; font-size: 1.0em;">🐵菜鸡🐷<br>西游记</h2> 
-  </a> 
-    <a  href="achievements_2.html" class="link-card card-3">
-    <h2 style="margin:0; font-size: 1.0em;">🏍️舅舅🛩️<br>装甲库</h2>
-  </a>-->
+  <a href="achieve_all.html" class="link-card card-3">📖一本<br>一本📚</a>
+  <a href="achievements.html" class="link-card card-2">🐣菜鸡🐦‍🔥<br>涅槃记</a>
+  <a href="achieve_griff.html" class="link-card card-2">🐣菜鸡🦁<br>幻兽园</a>
+  <a href="achieve_qimiao.html" class="link-card card-2">🐥菜鸡🧐<br>奇妙行</a>
+  <a href="achieve_star.html" class="link-card card-2">🦚菜鸡⭐<br>太空游</a>
+  <a href="achieve_west.html" class="link-card card-2">🐵菜鸡🐷<br>西游记</a>
 </div>
-
-
 
 <div class="log-body">
-    <div class="section-title">📋 阅读报告 🔖</div> 
+    <div class="section-title">📋 阅读报告 🔖</div>
     <ul id="reports-list">
     <li><span class="todo-icon">📝</span> <a href="reports/bmi_tracker.html" style="text-decoration: none;">友情链接|减肥群<a></li>
 <li><span class="todo-icon">📝</span> <a href="reports/mianbi.html" style="text-decoration: none;">友情链接|面壁计划<a></li>
@@ -276,21 +303,6 @@ style="text-decoration: none;">🐳</a>✧浩瀚<a href="world_reading_map.html"
 <li><span class="todo-icon">📝</span> <a href="reports/2026-05_3.html" style="text-decoration: none;">2026年5月下 第13期 致虚<a> <!----> <!--<a href="reports/2026-06_2.html" style="text-decoration: none;">2026年6月中 第15期 抱朴<a>--> <!----></li>
     </ul>
 </div>
-
-
-<!-- 
-<div class="log-body">
-    <div class="section-title">📋 蓝图与待办</div> 
-    <ul id="todo-list">
-    <li class="system-font">暂无待开发项</li>
-    </ul>
-    
-    <div class="section-title">🔖 开发迭代里程碑</div> 
-    <div class="timeline-container">
-    <div class="timeline-empty">暂无更新记录</div>
-    </div>
-</div> 
--->
 
 </body>
 </html>
